@@ -70,6 +70,22 @@ httpgw-test/
 
 `static/http-gateway.js`는 IBM Aspera HTTP Gateway JavaScript SDK 파일입니다. 배포 전 사용 중인 HTTP Gateway 버전과 호환되는 SDK인지 확인하십시오.
 
+## IBM Aspera HTTP Gateway JavaScript SDK 다운로드
+
+IBM Aspera HTTP Gateway JavaScript SDK는 IBM Developer API Catalog에서 확인할 수 있습니다.
+
+- [IBM Aspera HTTP Gateway JavaScript SDK – Introduction 및 다운로드 안내](https://developer.ibm.com/apis/catalog/aspera--aspera-http-gateway-javascript-sdk/Introduction)
+
+위 페이지에 접속하여 SDK 소개와 제공되는 다운로드/사용 안내를 확인한 후 SDK 파일을 준비하십시오. 다운로드 항목이나 제공 방식은 IBM 페이지의 최신 안내를 따르십시오.
+
+준비한 SDK의 Gateway용 JavaScript 파일을 애플리케이션의 다음 경로에 배치합니다.
+
+```text
+static/http-gateway.js
+```
+
+이미 저장소에 해당 파일이 포함되어 있다면 IBM에서 제공하는 버전과 비교하여 필요한 경우 교체하십시오. 적용 전에는 사용 중인 Aspera HTTP Gateway 버전과 SDK의 호환성을 확인하고, IBM의 라이선스 및 재배포 조건을 준수하십시오.
+
 ## 요구 사항
 
 - RHEL 9.x 계열 Linux (문서의 설치 예시는 RHEL 9.6 기준)
