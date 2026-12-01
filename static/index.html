@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspera HTTP Gateway Transfer Test</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- Place the SDK from IBM API Hub at static/http-gateway.js. -->
+  <script src="/http-gateway.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">ASPERA HTTP GATEWAY</p>
+      <h1>File Transfer Test</h1>
+      <p class="description">Uploads flow from the browser through Gateway to HSTS. Downloads flow from HSTS through Gateway to the browser.</p>
+    </header>
+
+    <section class="card settings">
+      <label for="gateway-url">HTTP Gateway URL</label>
+      <input id="gateway-url" type="url" placeholder="Leave blank to use the server default" autocomplete="url">
+      <p class="muted settings-note">Leave this unchanged to use the HTTP Gateway URL configured on the server.</p>
+      <div class="settings-grid">
+        <div>
+          <label for="node-api-url">HSTS Node API URL</label>
+          <input id="node-api-url" type="url" placeholder="https://hsts.example.com:9092" autocomplete="url">
+        </div>
+        <div>
+          <label for="node-api-user">Node API user</label>
+          <input id="node-api-user" type="text" placeholder="nodeapiuser" autocomplete="username">
+        </div>
+      </div>
+      <label for="node-api-password">Node API password</label>
+      <input id="node-api-password" type="password" placeholder="Leave blank to use the server default" autocomplete="current-password">
+      <p class="muted settings-note">The URL must be in the server allow list. Credentials are sent only to this test page backend and are not saved by the browser.</p>
+      <div class="row">
+        <button id="connect" type="button">Connect to Gateway</button>
+        <span id="connection" class="status">Not connected</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Upload</h2>
+        <p>Upload a file to the preconfigured test path on HSTS.</p>
+        <button id="select-file" type="button" disabled>Select file</button>
+        <p id="selected-file" class="muted">No file selected</p>
+        <button id="upload" type="button" disabled>Start upload</button>
+        <div id="upload-progress-wrap" class="transfer-progress" hidden>
+          <progress id="upload-progress" value="0" max="100">0%</progress>
+          <p id="upload-progress-label" class="muted">Waiting for upload.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Download</h2>
+        <p>Select one file from the HSTS download directory.</p>
+        <label for="download-file">Available files</label>
+        <select id="download-file" disabled>
+          <option value="">Connect to load files</option>
+        </select>
+        <button id="download" type="button" disabled>Start download</button>
+      </article>
+    </section>
+
+    <section class="card browser">
+      <div>
+        <h2>HSTS docroot</h2>
+        <p class="muted">Entries visible to the selected Node API account.</p>
+        <ul id="docroot-list" class="file-list"><li>Connect to load the docroot.</li></ul>
+      </div>
+      <div>
+        <h2 id="download-directory-title">Download directory</h2>
+        <p class="muted">Only files listed here can be selected for download.</p>
+        <ul id="download-list" class="file-list"><li>Connect to load the download directory.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Transfer status</h2>
+      <pre id="log" aria-live="polite">Page loaded.</pre>
+    </section>
+  </main>
+</body>
+</html>

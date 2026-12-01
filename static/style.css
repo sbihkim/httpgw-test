@@ -1,0 +1,33 @@
+:root { font-family: Inter, "Noto Sans KR", system-ui, sans-serif; color: #13233a; background: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(920px, calc(100% - 32px)); margin: 48px auto; }
+header { margin: 0 0 28px; }
+.eyebrow { color: #156b8b; font-size: .8rem; font-weight: 800; letter-spacing: .13em; margin: 0 0 8px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0; }
+h2 { margin-top: 0; font-size: 1.2rem; }
+.description, .muted { color: #526579; }
+.card { background: #fff; border: 1px solid #d8e1eb; border-radius: 16px; box-shadow: 0 8px 24px #1e3a5f12; padding: 24px; }
+.settings { display: grid; gap: 10px; margin-bottom: 20px; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px; }
+label { font-weight: 700; }
+input[type="url"], input[type="text"], input[type="password"] { border: 1px solid #a8b9ca; border-radius: 8px; font: inherit; padding: 12px; width: 100%; }
+select { border: 1px solid #a8b9ca; border-radius: 8px; font: inherit; margin: 8px 0 12px; padding: 12px; width: 100%; }
+.settings-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.settings-grid > div { display: grid; gap: 8px; }
+.settings-note { font-size: .9rem; margin: 0; }
+.browser { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px; }
+.file-list { border: 1px solid #d8e1eb; border-radius: 8px; list-style: none; margin: 0; max-height: 220px; overflow: auto; padding: 0; }
+.file-list li { border-bottom: 1px solid #e8eef4; padding: 10px 12px; word-break: break-word; }
+.file-list li:last-child { border-bottom: 0; }
+.entry-meta { color: #65798d; font-size: .82rem; margin-left: 8px; }
+.transfer-progress { margin-top: 16px; }
+.transfer-progress progress { accent-color: #087443; display: block; height: 18px; width: 100%; }
+.transfer-progress p { margin: 8px 0 0; }
+.row { align-items: center; display: flex; gap: 14px; }
+button { background: #08668b; border: 0; border-radius: 8px; color: white; cursor: pointer; font: inherit; font-weight: 700; padding: 11px 16px; }
+button:disabled { background: #9badbb; cursor: not-allowed; }
+.status { color: #6b7785; font-weight: 700; }.status.ok { color: #087443; }
+.file-picker { display: inline-block; margin: 8px 0; }.file-picker input { display: block; margin-top: 8px; }
+pre { background: #102238; border-radius: 8px; color: #d9efff; margin: 0; min-height: 140px; overflow: auto; padding: 16px; white-space: pre-wrap; }
+@media (max-width: 640px) { main { margin: 24px auto; }.grid, .settings-grid, .browser { grid-template-columns: 1fr; }.card { padding: 18px; } }

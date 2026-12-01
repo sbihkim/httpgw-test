@@ -1,0 +1,22 @@
+[Unit]
+Description=Aspera HTTP Gateway test page broker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=httpgwtest
+Group=httpgwtest
+EnvironmentFile=/etc/httpgw-test/httpgw-test.env
+WorkingDirectory=/opt/httpgw-test
+ExecStart=/opt/httpgw-test/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8088 server:app
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/httpgw-test
+
+[Install]
+WantedBy=multi-user.target
